@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "spill_id": "SPILL_001",
+        "severity": "Medium",
+        "area_km2": 8.3,
+        "detection_time": "2025-01-15 14:35:00",
+        "spread_direction": "Northwest",
+        "estimated_spread_km": 2.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-117.23, 33.68],
+          [-117.25, 33.70],
+          [-117.27, 33.72]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "spill_id": "SPILL_002",
+        "severity": "Low",
+        "area_km2": 2.1,
+        "detection_time": "2025-01-15 13:20:00",
+        "spread_direction": "Northeast",
+        "estimated_spread_km": 1.2
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-117.12, 33.65],
+          [-117.14, 33.67],
+          [-117.16, 33.69]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "location_id": "RIVER_001",
+        "risk_level": "High",
+        "flood_risk_pct": 78.5,
+        "time_to_flood_hr": 4.5,
+        "description": "Critical flood zone - immediate evacuation recommended"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-118.25, 34.05],
+          [-118.24, 34.05],
+          [-118.24, 34.06],
+          [-118.25, 34.06],
+          [-118.25, 34.05]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "location_id": "RIVER_002",
+        "risk_level": "Medium",
+        "flood_risk_pct": 54.8,
+        "time_to_flood_hr": 12.2,
+        "description": "Moderate flood risk - prepare contingency plans"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-118.13, 33.90],
+          [-118.12, 33.90],
+          [-118.12, 33.91],
+          [-118.13, 33.91],
+          [-118.13, 33.90]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "location_id": "RIVER_003",
+        "risk_level": "Medium",
+        "flood_risk_pct": 51.2,
+        "time_to_flood_hr": 16.5,
+        "description": "Moderate flood risk - monitor closely"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-117.95, 34.12],
+          [-117.94, 34.12],
+          [-117.94, 34.13],
+          [-117.95, 34.13],
+          [-117.95, 34.12]
+        ]]
+      }
+    }
+  ]
+}
