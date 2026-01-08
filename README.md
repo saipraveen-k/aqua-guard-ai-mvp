@@ -22,13 +22,13 @@ AquaGuard AI is an intelligent early warning system that **predicts, detects, an
 - Git (optional, for cloning)
 
 ### Step 1: Install Dependencies
-```bash
+\`\`\`bash
 # Clone or download the project folder
 cd AquaGuard_AI_MVP
 
 # Install Python packages
 pip install -r requirements.txt
-```
+\`\`\`
 
 ### Step 2: Prepare Your Data
 All sample data is pre-generated! The `/data/raw/` folder contains:
@@ -37,7 +37,7 @@ All sample data is pre-generated! The `/data/raw/` folder contains:
 - `spill_images/` → Sample satellite imagery
 
 ### Step 3: Run the Processing Pipeline
-```bash
+\`\`\`bash
 # Step 1: Generate fresh simulated data (optional)
 python scripts/01_simulate_data.py
 
@@ -55,7 +55,7 @@ python scripts/05_generate_alerts.py
 
 # Step 6: Prepare data for Power BI
 python scripts/06_update_dashboard.py
-```
+\`\`\`
 
 **What happens:** Each script reads input data, runs AI logic, and saves results to `/data/processed/`.
 
@@ -74,7 +74,7 @@ python scripts/06_update_dashboard.py
 
 ## 📊 How It Works: Data Flow Diagram
 
-```
+\`\`\`
 ┌─────────────────────────────────────────────────────────────┐
 │                    DATA SOURCES (Simulated)                 │
 │  Rainfall Sensors | River Gauges | AIS Transponders | Satellites
@@ -100,7 +100,7 @@ python scripts/06_update_dashboard.py
 │              POWER BI DASHBOARDS (Real-time)               │
 │  Executive Metrics | Risk Maps | Anomaly Alerts           │
 └─────────────────────────────────────────────────────────────┘
-```
+\`\`\`
 
 ---
 
@@ -239,7 +239,7 @@ python scripts/06_update_dashboard.py
 
 ## 📚 Folder Structure
 
-```
+\`\`\`
 AquaGuard_AI_MVP/
 ├── README.md                                  ← You are here
 ├── requirements.txt                           ← Python dependencies
@@ -269,7 +269,7 @@ AquaGuard_AI_MVP/
 └── demo/
     ├── demo_script.md                         ← Judging demo flow
     └── judging_criteria.md                    ← Imagine Cup alignment
-```
+\`\`\`
 
 ---
 

@@ -157,7 +157,7 @@ Use these column definitions when creating visualizations and filters.
 **File:** `data/processed/kpis.json`
 
 Key metrics for Executive Dashboard:
-```json
+\`\`\`json
 {
   "total_alerts": 42,
   "active_emergencies": 5,
@@ -165,7 +165,7 @@ Key metrics for Executive Dashboard:
   "locations_at_risk": 3,
   "last_update": "2025-01-15 14:32:00"
 }
-```
+\`\`\`
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Complete Project Structure
 
-```
+\`\`\`
 AquaGuard_AI_MVP/
 │
 ├── 📄 README.md                       (Main documentation - beginner-friendly)
@@ -49,7 +49,7 @@ AquaGuard_AI_MVP/
 └── 📁 demo/                           (Demo & judging materials)
     ├── demo_script.md                 ✅ 15-minute presentation flow
     └── judging_criteria.md            ✅ Alignment with Imagine Cup criteria
-```
+\`\`\`
 
 ---
 

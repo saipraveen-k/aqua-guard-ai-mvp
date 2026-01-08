@@ -8,13 +8,13 @@ Judges will see: problem → data → AI predictions → real-time alerts → ac
 ## Pre-Demo Checklist (5 minutes before)
 
 - [ ] All Python scripts executed:
-  ```bash
+  \`\`\`bash
   python scripts/01_simulate_data.py
   python scripts/02_flood_prediction.py
   python scripts/03_ship_anomaly.py
   python scripts/04_spill_detection.py
   python scripts/05_generate_alerts.py
-  ```
+  \`\`\`
 - [ ] Power BI Desktop open with `AquaGuard_Dashboard.pbix`
 - [ ] All data refreshed (Home → Refresh)
 - [ ] CSV files visible in file explorer (proof of real data)
@@ -61,18 +61,18 @@ Judges will see: problem → data → AI predictions → real-time alerts → ac
    - Say: *"Raw sensor readings. No intelligence yet."*
 
 2. **Run Flood Prediction:**
-   ```bash
+   \`\`\`bash
    python scripts/02_flood_prediction.py
-   ```
+   \`\`\`
    - Watch the script output:
-     ```
+     \`\`\`
      [v0] Running Flood Prediction Module...
      [v0] Training flood prediction model...
      [v0] Feature Importance (Top 3):
        rainfall_mm: 0.425
        river_level_m: 0.380
        soil_moisture_pct: 0.195
-     ```
+     \`\`\`
    - Say: *"The AI just analyzed 100 sensor readings and created a regression model. Notice it tells us why: rainfall is the #1 factor, then river level, then soil moisture."*
    - Point to explainability: *"This is Responsible AI—we don't just predict; we explain."*
 
@@ -87,9 +87,9 @@ Judges will see: problem → data → AI predictions → real-time alerts → ac
    - Say: *"This is predictive intelligence. We're not waiting for floodwaters to arrive."*
 
 4. **Run Ship Anomaly Detection:**
-   ```bash
+   \`\`\`bash
    python scripts/03_ship_anomaly.py
-   ```
+   \`\`\`
    - Output shows isolation forest running
    - Say: *"Our AI scans 50 ships. It detects unusual behavior—sudden speed drops, route deviations—without any SOS signal. In the real world, this could give us hours to warn the Coast Guard."*
 
@@ -105,11 +105,11 @@ Judges will see: problem → data → AI predictions → real-time alerts → ac
 **What you do:**
 
 1. **Run alert generation:**
-   ```bash
+   \`\`\`bash
    python scripts/05_generate_alerts.py
-   ```
+   \`\`\`
    - Console output shows:
-     ```
+     \`\`\`
      ALERT GENERATION SUMMARY
      Total alerts generated: 45
      By Type:
@@ -120,7 +120,7 @@ Judges will see: problem → data → AI predictions → real-time alerts → ac
        Critical: 8
        High: 15
        ...
-     ```
+     \`\`\`
    - Say: *"The system just generated 45 alerts across all three domains. Let's look at the alert log."*
 
 2. **Show alerts_log.csv:**
@@ -321,7 +321,7 @@ A: "The framework is modular. Once we have local flood data and satellite covera
 - **Azure IoT Hub:** (Optional demo) Real data ingestion pipeline architecture
 
 ### Deployment Architecture Diagram
-```
+\`\`\`
 Sensors/Satellites
       ↓
 Azure IoT Hub (ingest)
@@ -335,7 +335,7 @@ Azure SQL Database (store results)
 Power BI (visualize)
       ↓
 Mobile App / Web / First Responder Interface
-```
+\`\`\`
 
 ### Cost Model
 - **Flood prediction:** ~$0.02 per prediction (Azure ML compute)

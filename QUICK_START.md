@@ -20,10 +20,10 @@
 
 Open Terminal/Command Prompt. Navigate to the project folder:
 
-```bash
+\`\`\`bash
 cd AquaGuard_AI_MVP
 pip install -r requirements.txt
-```
+\`\`\`
 
 **What's installing?** pandas, numpy, scikit-learn, matplotlib, Pillow.
 
@@ -31,17 +31,17 @@ pip install -r requirements.txt
 
 ## Step 2: Generate Test Data (30 seconds)
 
-```bash
+\`\`\`bash
 python scripts/01_simulate_data.py
-```
+\`\`\`
 
 **Output:** You'll see:
-```
+\`\`\`
 [v0] Generating AquaGuard AI simulation data...
 [v0] ✓ Created 100 flood records in data/raw/flood_raw.csv
 [v0] ✓ Created 50 ship records in data/raw/ship_raw.csv
 [v0] ✓ Created 20 image records in data/raw/spill_images/manifest.csv
-```
+\`\`\`
 
 ✅ **Check:** Open `data/raw/flood_raw.csv` in Excel. You see columns like `rainfall_mm`, `river_level_m`, `flood_risk_pct`.
 
@@ -51,7 +51,7 @@ python scripts/01_simulate_data.py
 
 Execute these 4 scripts in sequence:
 
-```bash
+\`\`\`bash
 # Flood Prediction
 python scripts/02_flood_prediction.py
 
@@ -63,7 +63,7 @@ python scripts/04_spill_detection.py
 
 # Generate Alerts
 python scripts/05_generate_alerts.py
-```
+\`\`\`
 
 **What's happening?**
 - Script 2: Regression model predicts flood risk for each location
@@ -157,7 +157,7 @@ python scripts/05_generate_alerts.py
 
 ## Files You Need
 
-```
+\`\`\`
 AquaGuard_AI_MVP/
 ├── README.md                           ← Full documentation
 ├── requirements.txt                    ← Python packages
@@ -173,7 +173,7 @@ AquaGuard_AI_MVP/
 │   └── geo/                           ← GeoJSON for maps
 └── powerbi/
     └── AquaGuard_Dashboard.pbix        ← Open this last
-```
+\`\`\`
 
 ---
 

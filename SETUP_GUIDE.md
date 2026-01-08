@@ -6,7 +6,7 @@
 
 The Azure credentials have been pre-configured. Verify they're loaded:
 
-```bash
+\`\`\`bash
 # Check environment variables (in v0 Vars panel)
 - AZURE_SUBSCRIPTION_ID ✓
 - AZURE_COMPUTER_VISION_ENDPOINT ✓
@@ -15,11 +15,11 @@ The Azure credentials have been pre-configured. Verify they're loaded:
 - AZURE_OPENAI_ENDPOINT ✓
 - AZURE_OPENAI_KEY ✓
 - AZURE_OPENAI_DEPLOYMENT_NAME ✓
-```
+\`\`\`
 
 ### 2. Run the Dashboard
 
-```bash
+\`\`\`bash
 # Install dependencies (auto-installed in v0)
 npm install
 
@@ -27,7 +27,7 @@ npm install
 npm run dev
 
 # Open http://localhost:3000
-```
+\`\`\`
 
 ### 3. Dashboard Features (What Judges See)
 
@@ -79,25 +79,25 @@ npm run dev
 ## Data Sources & Integration
 
 ### Azure Computer Vision (Oil Spill Detection)
-```typescript
+\`\`\`typescript
 // Endpoint: AZURE_COMPUTER_VISION_ENDPOINT
 // Analyzes satellite/drone imagery for oil spills
 // Returns: {spill_detected, severity, area_km2, confidence}
-```
+\`\`\`
 
 ### Azure Maps (Geographic Visualization)
-```typescript
+\`\`\`typescript
 // Endpoint: https://atlas.microsoft.com/
 // Maps flood zones, ship locations, spill spread
 // Returns: GeoJSON features for risk mapping
-```
+\`\`\`
 
 ### Azure OpenAI (Alert Summaries)
-```typescript
+\`\`\`typescript
 // Endpoint: AZURE_OPENAI_ENDPOINT
 // Generates natural language alert descriptions
 // Model: gpt-4 deployment
-```
+\`\`\`
 
 ### Simulated Data Sources
 - **Flood Data**: RIVER_001, RIVER_002, RIVER_003 (every 30 seconds)
@@ -174,7 +174,7 @@ npm run dev
 
 To deploy to Vercel with live Azure ML models:
 
-```bash
+\`\`\`bash
 # 1. Connect GitHub repo to Vercel
 # 2. Add environment variables in Vercel Settings
 # 3. Deploy
@@ -182,7 +182,7 @@ vercel deploy --prod
 
 # 4. (Optional) Integrate with real Azure ML endpoints
 # Update /lib/azure-client.ts with actual API calls
-```
+\`\`\`
 
 ---
 

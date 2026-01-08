@@ -100,13 +100,13 @@ Power BI should auto-detect relationships. Verify:
 6. **Layout:** Arrange 4 cards in a row across top of page
 
 **Sample visual:**
-```
+\`\`\`
 ┌─────────┬─────────┬──────────┬─────────┐
 │ Total   │ Active  │ Response │ At-Risk │
 │ Alerts  │ Emergen.│ Time     │ Locn.   │
 │   42    │    5    │  34.5 m  │    3    │
 └─────────┴─────────┴──────────┴─────────┘
-```
+\`\`\`
 
 ---
 
@@ -146,11 +146,11 @@ Power BI should auto-detect relationships. Verify:
    - Label: "Top Contributing Factors"
 
 **Layout:**
-```
+\`\`\`
 Gauge (left, large) | Table (right, 3 rows)
 Map (bottom, full width)
 Explainability card (bottom right)
-```
+\`\`\`
 
 ---
 
@@ -260,12 +260,12 @@ Explainability card (bottom right)
    - Label: "Latest Alert"
 
 **Layout:**
-```
+\`\`\`
 Slicers (top: alert_type | severity)
 Timeline (middle, full width)
 Table (bottom, full width)
 Latest Alert card (side-by-side with table, scrollable)
-```
+\`\`\`
 
 ---
 
@@ -295,10 +295,10 @@ Latest Alert card (side-by-side with table, scrollable)
 ### Add Logo/Header
 1. **Insert → Image** (add AquaGuard_logo.png if available)
 2. Add a text box with project title:
-   ```
+   \`\`\`
    AquaGuard AI
    Unified Flood, Ocean & Maritime Emergency Intelligence
-   ```
+   \`\`\`
 
 ---
 

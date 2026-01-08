@@ -62,7 +62,7 @@ This guide explains how to deploy AquaGuard AI in your region and integrate it w
 
 Create a new script `scripts/07_ingest_real_data.py`:
 
-```python
+\`\`\`python
 # Pseudocode template
 import requests
 import pandas as pd
@@ -101,7 +101,7 @@ if __name__ == "__main__":
     
     # Append to existing data
     # Re-run prediction pipeline
-```
+\`\`\`
 
 ---
 
@@ -109,7 +109,7 @@ if __name__ == "__main__":
 
 ### 3.1 Recommended Architecture
 
-```
+\`\`\`
 Real Data Sources → Azure IoT Hub
                  ↓
             Azure Stream Analytics (real-time aggregation)
@@ -124,16 +124,16 @@ Azure ML      Azure Vision   Azure Maps   Azure SQL DB
             Power BI Service
                  ↓
         Mobile App + Web Portal
-```
+\`\`\`
 
 ### 3.2 Deployment Steps
 
 1. **Create Azure Resources:**
-   ```bash
+   \`\`\`bash
    az group create --name aquaguard --location eastus
    az iothubreact create --name aquaguard-hub --resource-group aquaguard
    az ml workspace create --name aquaguard-ml --resource-group aquaguard
-   ```
+   \`\`\`
 
 2. **Deploy Models to Azure ML:**
    - Upload flood prediction model (pickle)
@@ -163,7 +163,7 @@ Azure ML      Azure Vision   Azure Maps   Azure SQL DB
 ### 4.1 Alert Routing
 
 **Option A: Email/SMS (Simple)**
-```python
+\`\`\`python
 # In scripts/05_generate_alerts.py, add:
 import smtplib
 
@@ -176,10 +176,10 @@ def send_alert(alert):
     """
     # Send to dispatch@fire-dept.gov
     smtp.send_message(email_body)
-```
+\`\`\`
 
 **Option B: Teams/Slack Integration (Recommended)**
-```python
+\`\`\`python
 import requests
 
 def post_to_teams(alert):
@@ -198,7 +198,7 @@ def post_to_teams(alert):
         ]
     }
     requests.post(webhook_url, json=payload)
-```
+\`\`\`
 
 **Option C: Custom Dispatch System (Advanced)**
 - REST API endpoint for alerts
