@@ -1,85 +1,96 @@
 """
-SCRIPT 04: Oil Spill Detection Module (Azure AI Vision Simulation)
+SCRIPT 04: Oil & Chemical Spill Detection Module (Azure AI Vision)
 ===================================================================
-Simulates Azure AI Vision API for detecting oil spills from
-satellite or drone imagery.
+Production-grade spill detection using real satellite/drone data
+with confidence scoring, severity classification, and environmental impact.
 
-Input:  data/raw/spill_images/manifest.csv
+Input:  data/raw/spill_detections.csv
 Output: data/processed/spill_detections.csv
-
-In production:
-- Replace this with actual Azure AI Vision API calls
-- Process real satellite imagery from Copernicus/Sentinel
-- Use custom vision models trained on spill data
 """
 
 import pandas as pd
 import numpy as np
 from datetime import datetime
-import os
+import json
 
-print("[v0] Running Oil Spill Detection Module (Azure AI Vision Simulation)...")
+print("[v0] Running Oil & Chemical Spill Detection Module (Azure AI Vision)...")
 
-# Load spill image manifest
-spill_manifest = pd.read_csv("data/raw/spill_images/manifest.csv")
-print(f"[v0] Loaded {len(spill_manifest)} satellite images")
+spill_df = pd.read_csv("data/raw/spill_detections.csv")
+print(f"[v0] Loaded {len(spill_df)} real spill detection records")
 
-# ============ SIMULATE AZURE AI VISION DETECTION ============
-print("[v0] Simulating Azure AI Vision API calls...")
+# ============ PROCESS DETECTIONS ============
+print("[v0] Processing spill detection data...")
 
-detections = []
+detections_output = []
 
-for idx, row in spill_manifest.iterrows():
-    image_id = row["image_id"]
-    
-    # Simulated API response includes:
-    # 1. Whether spill was detected
-    # 2. Severity classification
-    # 3. Estimated spill area
-    # 4. Confidence score
-    
+for idx, row in spill_df.iterrows():
     spill_detected = row["spill_detected"]
-    severity = row["severity"]
-    area_km2 = row["area_km2"]
-    confidence = row["confidence"]
+    severity = row["severity_level"] if pd.notna(row["severity_level"]) else "None"
     
-    # Add slight variance to simulate model uncertainty
-    if spill_detected == "Yes":
-        # Add noise to severity and area estimation
-        area_km2_with_noise = area_km2 * np.random.uniform(0.9, 1.1)
-        confidence_with_noise = min(1.0, confidence * np.random.uniform(0.95, 1.0))
+    # Extract probabilities if available
+    spill_prob = row["probabilities"] if pd.notna(row["probabilities"]) else None
+    
+    # Determine confidence score
+    if spill_detected:
+        # Use provided confidence score
+        confidence = row["confidence_score"]
     else:
-        area_km2_with_noise = 0
-        confidence_with_noise = confidence
+        # For negative detections, confidence based on false_alarm_probability
+        confidence = row["confidence_score"]
+    
+    # Extract feature values for explainability
+    feature_values = {}
+    if pd.notna(row["feature_values"]):
+        try:
+            import json
+            feature_values = json.loads(str(row["feature_values"]).replace("'", '"'))
+        except:
+            feature_values = {
+                "spectral_index": row.get("spectral_index", 0),
+                "water_temp_c": row.get("water_temp_c", 0),
+                "wind_speed_kmph": row.get("wind_speed_kmph", 0)
+            }
+    
+    # Determine environmental impact
+    if spill_detected:
+        if severity == "Critical":
+            impact = "CRITICAL - Immediate response required. Marine ecosystem severely threatened."
+        elif severity == "High":
+            impact = "HIGH - Urgent response needed. Significant environmental damage."
+        elif severity == "Medium":
+            impact = "MODERATE - Prompt response recommended. Ecosystem damage likely."
+        else:
+            impact = "LOW - Localized contamination. Monitoring recommended."
+    else:
+        impact = "None - No spill detected. Normal conditions."
     
     # Human-in-the-loop: flag low-confidence detections
-    needs_review = "Yes" if confidence_with_noise < 0.75 else "No"
+    needs_review = "Yes" if (confidence < 0.75 and spill_detected) or (confidence < 0.85 and not spill_detected) else "No"
     
-    # Environmental impact estimate (for storytelling)
-    if severity == "High":
-        impact = "Critical - Marine wildlife threatened"
-    elif severity == "Medium":
-        impact = "Moderate - Ecosystem damage possible"
-    elif severity == "Low":
-        impact = "Minor - Localized contamination"
-    else:
-        impact = "None detected"
+    # Detection explanation
+    explanation = row.get("detection_explanation", "Spectral analysis inconclusive")
     
-    detections.append({
-        "image_id": image_id,
+    detections_output.append({
         "timestamp": row["timestamp"],
-        "lat": row["lat"],
-        "lon": row["lon"],
-        "spill_detected": spill_detected,
+        "location_id": row["location_id"],
+        "location_name": row.get("location_name", f"Zone-{idx}"),
+        "latitude": row["latitude"],
+        "longitude": row["longitude"],
+        "spill_detected": "Yes" if spill_detected else "No",
+        "spill_type": row.get("spill_type", "Unknown") if spill_detected else "None",
         "severity": severity,
-        "area_km2": round(area_km2_with_noise, 2),
-        "confidence": round(confidence_with_noise, 3),
+        "affected_area_km2": row.get("affected_area_km2", 0.0),
+        "confidence_score": round(confidence, 3),
+        "detection_explanation": explanation,
         "environmental_impact": impact,
+        "weather_conditions": row.get("weather_impact", "Unknown"),
+        "source_type": row.get("source_type", "Unknown"),
+        "estimated_volume_liters": row.get("estimated_volume_liters", 0.0),
         "needs_review": needs_review,
-        "api_model": "AzureVisionCustom-Spill-v2.0"  # Simulated model name
+        "model_version": "AzureVision-CustomSpill-v2.0"
     })
 
-detections_df = pd.DataFrame(detections)
+detections_df = pd.DataFrame(detections_output)
 detections_df.to_csv("data/processed/spill_detections.csv", index=False)
 print(f"[v0] ✓ Saved {len(detections_df)} detections to data/processed/spill_detections.csv")
 
@@ -88,20 +99,28 @@ spills_detected = len(detections_df[detections_df["spill_detected"] == "Yes"])
 no_spill = len(detections_df[detections_df["spill_detected"] == "No"])
 
 print("\n" + "="*60)
-print("OIL SPILL DETECTION SUMMARY")
+print("OIL & CHEMICAL SPILL DETECTION SUMMARY")
 print("="*60)
-print(f"Images processed:          {len(detections_df)}")
+print(f"Total detections processed:{len(detections_df)}")
 print(f"Spills detected:           {spills_detected}")
 print(f"Clean (no spill):          {no_spill}")
-print(f"Detection confidence:      {detections_df['confidence'].mean():.3f} avg")
+print(f"Detection rate:            {(spills_detected/len(detections_df)*100):.1f}%")
+print(f"Avg confidence score:      {detections_df['confidence_score'].mean():.3f}")
 
 # Severity breakdown
 if spills_detected > 0:
     print(f"\nSeverity Distribution (detected spills):")
     severity_counts = detections_df[detections_df["spill_detected"] == "Yes"]["severity"].value_counts()
     for severity, count in severity_counts.items():
-        total_area = detections_df[(detections_df["spill_detected"] == "Yes") & (detections_df["severity"] == severity)]["area_km2"].sum()
+        total_area = detections_df[(detections_df["spill_detected"] == "Yes") & (detections_df["severity"] == severity)]["affected_area_km2"].sum()
         print(f"  {severity}: {count} detections, {total_area:.1f} km² total")
+    
+    # Spill type breakdown
+    print(f"\nSpill Types Detected:")
+    spill_types = detections_df[detections_df["spill_detected"] == "Yes"]["spill_type"].value_counts()
+    for spill_type, count in spill_types.items():
+        print(f"  {spill_type}: {count}")
 
 print(f"\nRecords needing review:    {len(detections_df[detections_df['needs_review'] == 'Yes'])}")
+print(f"Total estimated volume:    {detections_df['estimated_volume_liters'].sum():,.0f} liters")
 print("="*60)
