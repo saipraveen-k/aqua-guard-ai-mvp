@@ -1,0 +1,7 @@
+id,timestamp,alert_type,severity,location,message,status,ml_confidence,action_recommended
+ALT_001,2025-01-15T11:15:00Z,FLOOD,High,RIVER_002,Elevated flood risk (96%) detected. Time to flood: 1.5 hours. Evacuation recommended.,ACTIVE,0.96,Notify authorities
+ALT_002,2025-01-15T10:45:00Z,SHIP,Critical,34.02°N 118.29°W,SHIP_003 Emergency detected. Stopped movement in open sea. Anomaly score: 85%,ACTIVE,0.96,Maritime rescue dispatch
+ALT_003,2025-01-15T10:00:00Z,SPILL,High,33.67°N 117.12°W,Oil spill detected. Estimated area: 4.1 km². Severity: High. Confidence: 93%,ACTIVE,0.93,Environmental response
+ALT_004,2025-01-15T09:30:00Z,FLOOD,Medium,RIVER_001,Moderate flood risk (51%) at RIVER_001. Monitoring recommended.,ACTIVE,0.90,Increase monitoring
+ALT_005,2025-01-15T08:15:00Z,SHIP,Medium,34.15°N 118.18°W,SHIP_002 anomaly detected. Minor course deviation (10°). Severity: Low.,RESOLVED,0.88,Advisory issued
+ALT_006,2025-01-15T07:00:00Z,FLOOD,Low,RIVER_003,Low flood risk (35%) at RIVER_003. Normal conditions expected.,RESOLVED,0.89,Routine monitoring

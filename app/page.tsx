@@ -8,6 +8,9 @@ interface FloodData {
   time_to_flood_hr: number
   rainfall_mm: number
   river_level_m: number
+  confidence_score: number
+  risk_level: string
+  top_factors: Array<{ factor: string; impact: number }>
 }
 
 interface ShipData {
@@ -18,6 +21,8 @@ interface ShipData {
   heading: number
   emergency_status: string
   anomaly_score: number
+  anomaly_type: string
+  confidence_score: number
 }
 
 interface SpillData {
@@ -25,6 +30,9 @@ interface SpillData {
   severity: string
   area_km2: number
   confidence: number
+  spill_type: string
+  environmental_impact?: string
+  timestamp?: string
 }
 
 interface Alert {
@@ -33,6 +41,10 @@ interface Alert {
   type: "FLOOD" | "SHIP" | "SPILL"
   message: string
   status: "ACTIVE" | "RESOLVED"
+  severity: string
+  location: string
+  ml_confidence: number
+  action_recommended: string
 }
 
 export default function Dashboard() {
@@ -40,7 +52,6 @@ export default function Dashboard() {
   const [shipData, setShipData] = useState<ShipData[]>([])
   const [spillData, setSpillData] = useState<SpillData | null>(null)
   const [alerts, setAlerts] = useState<Alert[]>([])
-  const [loading, setLoading] = useState(true)
   const [lastUpdate, setLastUpdate] = useState(new Date())
 
   useEffect(() => {
@@ -60,8 +71,6 @@ export default function Dashboard() {
         setLastUpdate(new Date())
       } catch (error) {
         console.error("[v0] Failed to fetch data:", error)
-      } finally {
-        setLoading(false)
       }
     }
 
@@ -116,11 +125,11 @@ export default function Dashboard() {
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white border border-blue-100 rounded-lg p-6 shadow-sm">
             <h2 className="text-xl font-bold mb-4 text-blue-900">Flood Risk Analysis</h2>
-            {floodData.length > 0 ? (
-              <div className="space-y-4">
-                {floodData.map((flood) => (
+            <div className="space-y-4">
+              {floodData.length > 0 ? (
+                floodData.map((flood) => (
                   <div key={flood.location_id} className="bg-blue-50 p-4 rounded border border-blue-100">
-                    <div className="flex justify-between items-start mb-2">
+                    <div className="flex justify-between items-start mb-3">
                       <div>
                         <p className="font-semibold text-blue-900">{flood.location_id}</p>
                         <p className="text-sm text-slate-600">
@@ -129,10 +138,12 @@ export default function Dashboard() {
                       </div>
                       <div className="text-right">
                         <p className="text-2xl font-bold text-blue-600">{flood.flood_risk_pct.toFixed(0)}%</p>
-                        <p className="text-xs text-slate-600">Rainfall: {flood.rainfall_mm}mm</p>
+                        <p className="text-xs text-slate-500">
+                          Confidence: {(flood.confidence_score * 100).toFixed(0)}%
+                        </p>
                       </div>
                     </div>
-                    <div className="w-full bg-slate-200 rounded h-2">
+                    <div className="w-full bg-slate-200 rounded h-2 mb-3">
                       <div
                         className={`h-2 rounded ${
                           flood.flood_risk_pct > 70
@@ -144,12 +155,29 @@ export default function Dashboard() {
                         style={{ width: `${flood.flood_risk_pct}%` }}
                       />
                     </div>
+                    <div className="bg-white rounded p-2 text-sm">
+                      <p className="font-semibold text-slate-700 mb-2">Top Contributing Factors:</p>
+                      <div className="space-y-1">
+                        {flood.top_factors.map((factor, idx) => (
+                          <div key={idx} className="flex justify-between text-xs text-slate-600">
+                            <span>{factor.factor}</span>
+                            <span className="font-semibold">{(factor.impact * 100).toFixed(0)}%</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-2">
+                      Rainfall: {flood.rainfall_mm.toFixed(1)}mm | River Level: {flood.river_level_m.toFixed(1)}m
+                    </p>
                   </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-slate-600">Loading flood data...</p>
-            )}
+                ))
+              ) : (
+                <div className="text-slate-600 p-4 bg-slate-100 rounded">
+                  <p className="font-semibold">No flood data available</p>
+                  <p className="text-sm">System is monitoring river stations for changes</p>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="bg-white border border-blue-100 rounded-lg p-6 shadow-sm">
@@ -422,6 +450,15 @@ export default function Dashboard() {
                     <p className="text-xs text-slate-600 mt-1">
                       {ship.speed_knots} knots | {ship.heading}°
                     </p>
+                    {ship.emergency_status === "Emergency" && (
+                      <div className="mt-2 text-xs bg-red-100 p-2 rounded">
+                        <p className="font-semibold text-red-700">Anomaly: {ship.anomaly_type}</p>
+                        <p className="text-red-600">
+                          Score: {ship.anomaly_score.toFixed(0)}% | Confidence:{" "}
+                          {(ship.confidence_score * 100).toFixed(0)}%
+                        </p>
+                      </div>
+                    )}
                     <p
                       className={`text-xs mt-1 font-bold ${
                         ship.emergency_status === "Emergency" ? "text-red-700" : "text-green-700"
@@ -433,28 +470,34 @@ export default function Dashboard() {
                 ))}
               </div>
             ) : (
-              <p className="text-slate-600">Loading ship data...</p>
+              <div className="text-slate-600 p-4 bg-slate-100 rounded">
+                <p className="font-semibold">No maritime data</p>
+                <p className="text-sm">Monitoring AIS transponder signals</p>
+              </div>
             )}
           </div>
 
           {/* Oil Spill Status */}
           <div
             className={`bg-white border rounded-lg p-6 shadow-sm transition-colors ${
-              spillData?.spill_detected ? "border-red-200 bg-red-50" : "border-blue-100 bg-blue-50"
+              spillData?.spill_detected ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50"
             }`}
           >
-            <h2 className="text-xl font-bold mb-4 text-blue-900">Oil Spill Status</h2>
+            <h2 className="text-xl font-bold mb-4 text-blue-900">Oil & Chemical Spill Status</h2>
             {spillData ? (
               <div>
                 <div
                   className={`text-2xl font-bold mb-3 ${spillData.spill_detected ? "text-red-700" : "text-green-700"}`}
                 >
-                  {spillData.spill_detected ? "DETECTED" : "CLEAR"}
+                  {spillData.spill_detected ? "SPILL DETECTED" : "NO SPILL DETECTED"}
                 </div>
-                {spillData.spill_detected && (
+                {spillData.spill_detected ? (
                   <div className="space-y-2 text-sm text-slate-700">
                     <p>
-                      Severity: <span className="font-bold">{spillData.severity}</span>
+                      Type: <span className="font-bold">{spillData.spill_type}</span>
+                    </p>
+                    <p>
+                      Severity: <span className="font-bold text-red-600">{spillData.severity}</span>
                     </p>
                     <p>
                       Area: <span className="font-bold">{spillData.area_km2.toFixed(1)} km²</span>
@@ -462,11 +505,30 @@ export default function Dashboard() {
                     <p>
                       Confidence: <span className="font-bold">{(spillData.confidence * 100).toFixed(0)}%</span>
                     </p>
+                    {spillData.environmental_impact && (
+                      <p>
+                        Impact: <span className="font-bold">{spillData.environmental_impact}</span>
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="text-sm text-slate-600">
+                    <p className="font-semibold text-green-700 mb-2">✓ All clear</p>
+                    <p className="text-xs">
+                      No active oil or chemical spills detected
+                      <br />
+                      Last scan: {spillData.timestamp ? new Date(spillData.timestamp).toLocaleTimeString() : "recent"}
+                      <br />
+                      Detection confidence: {(spillData.confidence * 100).toFixed(0)}%
+                    </p>
                   </div>
                 )}
               </div>
             ) : (
-              <p className="text-slate-600">Loading spill data...</p>
+              <div className="text-slate-600 p-4 bg-green-50 rounded border border-green-200">
+                <p className="font-semibold">Initializing spill detection</p>
+                <p className="text-sm">Azure AI Vision monitoring satellite imagery</p>
+              </div>
             )}
           </div>
         </div>
@@ -476,7 +538,7 @@ export default function Dashboard() {
       <div className="bg-white border border-blue-100 rounded-lg p-6 shadow-sm mt-8">
         <h2 className="text-xl font-bold mb-4 text-blue-900">Alert Command Center</h2>
         {alerts.length > 0 ? (
-          <div className="space-y-3 max-h-64 overflow-y-auto">
+          <div className="space-y-3 max-h-96 overflow-y-auto">
             {alerts.slice(0, 10).map((alert) => (
               <div
                 key={alert.id}
@@ -490,10 +552,34 @@ export default function Dashboard() {
                     : "bg-slate-100 border-slate-200 opacity-60"
                 }`}
               >
-                <div className="flex justify-between items-start">
+                <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="font-semibold text-slate-900">{alert.type} ALERT</p>
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold text-slate-900">
+                        {alert.type} ALERT
+                        <span
+                          className={`ml-2 px-2 py-0.5 rounded text-xs font-bold ${
+                            alert.severity === "Critical"
+                              ? "bg-red-600 text-white"
+                              : alert.severity === "High"
+                                ? "bg-orange-600 text-white"
+                                : "bg-amber-600 text-white"
+                          }`}
+                        >
+                          {alert.severity}
+                        </span>
+                      </p>
+                    </div>
                     <p className="text-xs text-slate-700 mt-1">{alert.message}</p>
+                    <div className="mt-2 flex gap-2 text-xs">
+                      <span className="text-slate-600">
+                        ML Confidence: <strong>{(alert.ml_confidence * 100).toFixed(0)}%</strong>
+                      </span>
+                      <span className="text-slate-600">
+                        • Location: <strong>{alert.location}</strong>
+                      </span>
+                    </div>
+                    <p className="text-xs text-green-700 mt-1 font-semibold">→ {alert.action_recommended}</p>
                   </div>
                   <p className="text-xs text-slate-600">{new Date(alert.timestamp).toLocaleTimeString()}</p>
                 </div>
@@ -501,7 +587,10 @@ export default function Dashboard() {
             ))}
           </div>
         ) : (
-          <p className="text-slate-600">No active alerts</p>
+          <div className="text-slate-600 p-4 bg-green-50 rounded border border-green-200">
+            <p className="font-semibold text-green-700">✓ No active alerts</p>
+            <p className="text-sm">All systems nominal</p>
+          </div>
         )}
       </div>
 

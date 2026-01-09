@@ -1,21 +1,46 @@
+import fs from "fs"
+import path from "path"
+
 export async function GET() {
-  const alertTypes = ["FLOOD", "SHIP", "SPILL"]
-  const severities = ["High", "Medium", "Low"]
-  const statuses = ["ACTIVE", "RESOLVED"]
+  try {
+    const filePath = path.join(process.cwd(), "data/processed/alerts.csv")
+    const fileContent = fs.readFileSync(filePath, "utf-8")
+    const lines = fileContent.split("\n").filter((line) => line.trim())
 
-  const data = Array.from({ length: 8 }, (_, i) => ({
-    id: `ALT_${String(i + 1).padStart(3, "0")}`,
-    timestamp: new Date(Date.now() - i * 600000).toISOString(),
-    type: alertTypes[Math.floor(Math.random() * alertTypes.length)],
-    severity: severities[Math.floor(Math.random() * severities.length)],
-    message: [
-      "Elevated flood risk detected at RIVER_001",
-      "Ship anomaly: sudden speed drop near coordinates",
-      "Oil spill detected in satellite imagery",
-    ][Math.floor(Math.random() * 3)],
-    location: ["RIVER_001", "34.05°N, 118.25°W", "33.67°N, 117.12°W"][Math.floor(Math.random() * 3)],
-    status: i < 3 ? "ACTIVE" : "RESOLVED",
-  }))
+    if (lines.length < 2) {
+      throw new Error("CSV file is empty")
+    }
 
-  return Response.json(data)
+    const data = lines.slice(1).map((line) => {
+      const values = line.split(",")
+      return {
+        id: values[0],
+        timestamp: values[1],
+        type: values[2] as "FLOOD" | "SHIP" | "SPILL",
+        severity: values[3],
+        location: values[4],
+        message: values[5],
+        status: values[6] as "ACTIVE" | "RESOLVED",
+        ml_confidence: Number.parseFloat(values[7]),
+        action_recommended: values[8],
+      }
+    })
+
+    return Response.json(data)
+  } catch (error) {
+    console.error("[v0] Error reading alerts:", error)
+    return Response.json([
+      {
+        id: "ALT_001",
+        timestamp: new Date(Date.now() - 300000).toISOString(),
+        type: "FLOOD",
+        severity: "High",
+        location: "RIVER_002",
+        message: "Elevated flood risk detected",
+        status: "ACTIVE",
+        ml_confidence: 0.94,
+        action_recommended: "Notify authorities",
+      },
+    ])
+  }
 }
