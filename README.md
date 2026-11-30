@@ -1,5 +1,7 @@
 # AquaGuard AI: Unified Flood, Ocean & Maritime Emergency Intelligence System
 
+![Demo](docs/demo.gif)
+
 ## 🌊 What is AquaGuard AI?
 
 AquaGuard AI is an intelligent early warning system that **predicts, detects, and responds to water-related disasters in real time**. Instead of waiting for SOS signals or manual reports, our platform uses AI and satellite data to:
