@@ -9,6 +9,7 @@ Input:  data/processed/*.csv
 Output: Optimized CSVs ready for Power BI import
 """
 
+import numpy as np
 import pandas as pd
 import json
 from datetime import datetime, timedelta
