@@ -64,7 +64,7 @@ print("[v0] Optimizing flood data for visualization...")
 flood_summary = flood_preds.groupby("location_id").agg({
     "flood_risk_pct": "last",
     "risk_level": "last",
-    "time_to_flood_hr": "last",
+    "expected_time_to_flood_hr": "last",
     "confidence_score": "mean",
     "timestamp": "max"
 }).reset_index()

@@ -179,7 +179,7 @@ AquaGuard_AI_MVP/
 
 ## Success Checklist
 
-- [ ] Python installed (Python 3.9+)
+- [ ] Python installed (Python 3.11)
 - [ ] `pip install -r requirements.txt` completed
 - [ ] `python scripts/01_simulate_data.py` generated data
 - [ ] All 4 AI scripts (02–05) ran without errors
