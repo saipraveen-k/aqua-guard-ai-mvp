@@ -18,7 +18,7 @@ AquaGuard AI is an intelligent early warning system that **predicts, detects, an
 ## 🚀 Quick Start Guide
 
 ### Prerequisites
-- **Python 3.9+** installed
+- **Python 3.11** installed
 - **Microsoft Azure Account** (free tier available at azure.microsoft.com/free)
 - **Power BI Desktop** (free download at powerbi.microsoft.com)
 - Git (optional, for cloning)
@@ -291,7 +291,7 @@ Built with ❤️ for **Imagine Cup 2025** using Microsoft Azure technologies.
 ## ❓ Troubleshooting
 
 **Q: Scripts won't run—missing pandas/sklearn?**
-A: Run `pip install -r requirements.txt` again. Make sure Python 3.9+.
+A: Run `pip install -r requirements.txt` again. Make sure Python 3.11.
 
 **Q: Power BI won't load data?**
 A: Check that CSV files exist in `/data/processed/`. If not, run `python scripts/01_simulate_data.py` first.

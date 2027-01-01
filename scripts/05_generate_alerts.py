@@ -94,8 +94,8 @@ for idx, row in spill_detections.iterrows():
         alert_id_counter += 1
         status = "CRITICAL" if row["severity"] == "High" else ("ACTIVE" if row["severity"] == "Medium" else "MONITOR")
         
-        message = f"OIL SPILL DETECTED: {row['severity']} severity at ({row['lat']:.2f}, {row['lon']:.2f}). "
-        message += f"Est. area: {row['area_km2']:.1f} km². "
+        message = f"OIL SPILL DETECTED: {row['severity']} severity at ({row['latitude']:.2f}, {row['longitude']:.2f}). "
+        message += f"Est. area: {row['affected_area_km2']:.1f} km². "
         message += f"Impact: {row['environmental_impact']}"
         
         severity_map = {"High": "Critical", "Medium": "High", "Low": "Medium"}
@@ -104,10 +104,10 @@ for idx, row in spill_detections.iterrows():
             "timestamp": row["timestamp"],
             "alert_type": "Oil Spill",
             "severity": severity_map.get(row["severity"], "Low"),
-            "location": f"{row['lat']:.2f},{row['lon']:.2f}",
+            "location": f"{row['latitude']:.2f},{row['longitude']:.2f}",
             "status": status,
             "message": message,
-            "confidence": row["confidence"],
+            "confidence": row["confidence_score"],
             "needs_review": row["needs_review"]
         })
 

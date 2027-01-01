@@ -10,7 +10,7 @@ This guide explains how to deploy AquaGuard AI in your region and integrate it w
 
 ### 1.1 System Requirements
 - **Hardware:** PC or laptop (Windows/Mac/Linux), 4GB RAM minimum
-- **Software:** Python 3.9+, Power BI Desktop (free), Excel/CSV viewer
+- **Software:** Python 3.11, Power BI Desktop (free), Excel/CSV viewer
 - **Internet:** Minimal (data refresh can be scheduled offline)
 - **Storage:** 500MB for data + models
 
